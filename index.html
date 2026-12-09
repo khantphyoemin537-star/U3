@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<title>BOD UNLIMITED SHOP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#09090D;--bg2:#15151C;--bg3:#1d1d27;--red:#A71930;--deep:#650D20;--silver:#C5C6CC;--gold:#D6B36A;--tx:#F5F2F2;--mut:#96949D;--line:rgba(197,198,204,.12);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 'Noto Sans Myanmar','Padauk','Myanmar Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3,p{margin:0}
+#app{max-width:520px;margin:0 auto;padding:16px 16px 104px}
+.mut{color:var(--mut)}.c{text-align:center}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--deep));display:grid;place-items:center;font:700 20px Georgia,serif;flex:none}
+.hd .t{flex:1;line-height:1.25}.hd .t b{display:block;font-size:15px}.hd .t small{color:var(--silver);font-size:12px}
+.ic{width:38px;height:38px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.hero{background:linear-gradient(150deg,var(--deep),#1a0b12 72%);border:1px solid rgba(167,25,48,.4);border-radius:22px;padding:20px;margin-bottom:14px}
+.hero h1{font-size:22px;margin:10px 0 6px}
+.tag{display:inline-block;font-size:12px;padding:1px 10px;border-radius:99px;background:rgba(214,179,106,.14);color:var(--gold)}
+.btn{display:block;width:100%;padding:13px;border-radius:14px;background:linear-gradient(180deg,var(--red),#8a1428);font-weight:700;text-align:center;color:#fff;text-decoration:none;margin-top:14px;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.sm{padding:8px;font-size:13px;border-radius:11px;margin-top:8px}
+.btn.ghost{background:none;border:1px solid rgba(167,25,48,.65)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.search{display:flex;gap:8px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--mut);margin-bottom:14px;width:100%;text-align:left}
+input.search{color:var(--tx);font:inherit}
+h2{font-size:17px;margin:20px 0 10px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:8px}.sec>button{color:var(--silver);font-size:13px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:11px 2px;font-size:12px;display:grid;gap:2px;justify-items:center}
+.cat i{font-style:normal;font-size:20px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.chip{flex:none;padding:6px 14px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);font-size:13px;color:var(--silver)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:5px 8px;font:inherit;font-size:13px}
+.note{background:rgba(214,179,106,.09);border:1px solid rgba(214,179,106,.25);color:var(--gold);border-radius:12px;padding:8px 12px;font-size:13px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer}
+.art{aspect-ratio:3/4;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 30% 18%,hsl(var(--h) 75% 48% / .5),transparent 58%),linear-gradient(160deg,hsl(var(--h) 55% 24%),hsl(calc(var(--h) + 40) 60% 8%))}
+.art::after{content:"";position:absolute;inset:6px;border:1px solid rgba(214,179,106,.38);border-radius:12px}
+.art b{font:700 64px/1 Georgia,serif;color:rgba(255,255,255,.2)}
+.cb{padding:10px 12px 12px}.cb h3{font-size:15px}.cb p{font-size:12px;color:var(--mut);margin-bottom:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.badge{font-size:11px;font-weight:700;padding:1px 9px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.ev{font-size:11px;color:var(--mut)}
+.price{font-weight:700;font-size:14px}.price.q{color:var(--gold);font-weight:600;font-size:13px}
+.stk{font-size:12px;color:#5fd08f}.stk.lim{color:var(--gold)}.stk.out{color:#ff6b7d}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dart{border-radius:22px;overflow:hidden;max-width:340px;margin:0 auto 14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tile{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.tile small{color:var(--mut);display:block;font-size:12px}.tile.w{grid-column:1/-1}
+.evt{border-radius:18px;padding:18px;margin-bottom:12px;display:grid;gap:2px;background:linear-gradient(120deg,hsl(var(--h) 60% 22%),var(--bg2));border:1px solid var(--line);cursor:pointer;text-align:left;width:100%}
+.evt b{font-size:18px}.evt span{color:var(--silver);font-size:13px}
+.mini{display:flex;gap:12px;align-items:center;margin:10px 0}.mini .art{width:58px;flex:none;border-radius:10px}.mini .art b{font-size:26px}.mini .art::after{inset:3px;border-radius:7px}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.foot{margin-top:28px;font-size:12px;color:var(--mut);text-align:center}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:grid;grid-template-columns:repeat(6,1fr);overflow:hidden;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(21,21,28,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:10}
+nav button{display:grid;justify-items:center;font-size:11px;color:var(--mut)}nav button i{font-style:normal;font-size:19px}nav button.on{color:#fff}nav button.on i{filter:drop-shadow(0 0 6px var(--red))}
+#sh{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:flex-end;justify-content:center;z-index:20}#sh.on{display:flex}
+.sheet{width:100%;max-width:520px;background:var(--bg2);border-radius:22px 22px 0 0;border:1px solid var(--line);padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#boot{position:fixed;inset:0;z-index:50;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a0a13,var(--bg) 66%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;transition:opacity .5s}
+#boot.hide{opacity:0;pointer-events:none}
+#boot .logo{width:84px;height:84px;font-size:42px;border-radius:24px;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 42px rgba(167,25,48,.85)}}
+.bar{width:210px;height:4px;background:var(--bg3);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--red));transition:width .5s}
+.p{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--red);opacity:.6;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+@keyframes pg{from{opacity:0;transform:translateY(16px)}}
+#app.in>*{animation:pg .55s cubic-bezier(.2,.8,.2,1) both}
+#app.in>:nth-child(n+3){animation-delay:.07s}#app.in>:nth-child(n+5){animation-delay:.14s}
+.in .grid>*,.in .al>*{animation:pg .6s cubic-bezier(.2,.8,.2,1) both}
+.in .grid>:nth-child(2n),.in .al>:nth-child(2n){animation-delay:.09s}.in .grid>:nth-child(3n),.in .al>:nth-child(3n){animation-delay:.18s}
+.hero{position:relative;overflow:hidden}.hero>*{position:relative}
+.hero::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,rgba(214,179,106,.16),transparent 40%,rgba(167,25,48,.4),transparent 80%);animation:sp 14s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.card,.auc{transition:transform .3s,box-shadow .3s}.card:hover,.auc:hover{transform:translateY(-4px);box-shadow:0 14px 32px -12px rgba(167,25,48,.6)}
+.art::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s}
+.card:hover .art::before,.auc:hover .art::before,.card:active .art::before{transform:translateX(120%)}
+.stk:not(.lim):not(.out){background:linear-gradient(90deg,#5fd08f,#e6fff0,#5fd08f);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sm 3s linear infinite}@keyframes sm{to{background-position:-200% 0}}
+nav{--i:0}nav button{position:relative}
+nav::before{content:"";position:absolute;top:0;left:0;width:calc(100%/6);height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 14px var(--red);transform:translateX(calc(var(--i)*100%));transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.wal{display:grid;grid-template-columns:1.2fr 1.2fr .9fr;gap:8px;margin-bottom:14px}
+.wal>div{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(167,25,48,.24),var(--bg2));border:1px solid rgba(167,25,48,.32);border-radius:16px;padding:10px 12px}
+.wal>div::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);transform:translateX(-100%);animation:sh 5s ease-in-out infinite}@keyframes sh{60%,100%{transform:translateX(100%)}}
+.wal small{color:var(--mut);display:block;font-size:11px}.wal b{font-size:18px;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px;margin:12px 0;gap:4px}
+.seg button{padding:9px;border-radius:10px;color:var(--silver);transition:.25s}.seg .on{background:linear-gradient(180deg,var(--red),#8a1428);color:#fff;box-shadow:0 4px 16px -4px var(--red)}
+.gc{border-radius:20px;padding:16px;background:radial-gradient(circle at 85% 0,rgba(214,179,106,.2),transparent 55%),var(--bg2);border:1px solid var(--line)}
+.gc .rt{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}.gc svg{width:100%;height:64px;margin-top:8px}
+.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.xr{display:flex;gap:8px;align-items:center}.xr .search{margin:0;flex:1}
+.al{display:grid;gap:12px}
+.auc{display:grid;grid-template-columns:104px 1fr;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:10px}
+.auc .ar{position:relative}.auc .art{border-radius:12px}.auc .art b{font-size:38px}
+.auc .k{position:absolute;left:6px;bottom:8px;z-index:2;font-size:10px;background:rgba(0,0,0,.7);padding:0 8px;border-radius:99px}
+.pr{font-size:22px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.tm{font:600 13px ui-monospace,monospace;color:var(--silver)}.tm.hot{color:#ff6b7d;animation:pl 1s infinite}@keyframes pl{50%{opacity:.4}}
+.sm{font-size:12px}.gd{color:var(--gold)}
+.stp{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin:10px 0}.stp button{height:44px;border-radius:12px;background:var(--bg3);font-size:20px}.stp .search{margin:0;text-align:center}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:18px 0 12px;text-align:center}
+.pd{display:grid;gap:2px;justify-items:center}.pd .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 22px Georgia,serif;background:linear-gradient(135deg,var(--red),var(--deep));border:2px solid var(--gold);box-shadow:0 0 22px rgba(214,179,106,.35)}
+.pd b{font-size:13px}.pd span{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px;color:var(--gold)}
+.pd .bl{width:100%;border-radius:14px 14px 0 0;background:linear-gradient(180deg,rgba(167,25,48,.6),rgba(101,13,32,.15));display:grid;place-items:start center;padding-top:8px;font:700 20px Georgia,serif;transform-origin:bottom;animation:gr .8s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d)}
+.p0 .bl{height:112px}.p1 .bl{height:82px}.p2 .bl{height:62px}@keyframes gr{from{transform:scaleY(0)}}
+.rw{position:relative;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;margin-bottom:6px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}
+.rw::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,rgba(167,25,48,.45),transparent);transform-origin:left;animation:gx 1s ease both;animation-delay:var(--d)}@keyframes gx{from{transform:scaleX(0)}}
+.rw>*{position:relative}.rw i{font-style:normal;width:24px;color:var(--mut)}.rw b{flex:1}.rw span{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700}.rw.me{border-color:var(--gold)}
+.bg{font-size:44px}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 12% 0,rgba(167,25,48,.3),transparent),radial-gradient(50% 35% at 100% 28%,rgba(214,179,106,.12),transparent),radial-gradient(60% 40% at 50% 110%,rgba(101,13,32,.45),transparent);animation:amb 16s ease-in-out infinite alternate}@keyframes amb{to{transform:scale(1.15) translate(-2%,2%);opacity:.75}}
+.wal{cursor:pointer}.wal b,.pr,.rt{background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card,.auc,.tile,.rw,.gc,.wal>div{backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.btn{position:relative;overflow:hidden;border:1px solid rgba(214,179,106,.4);box-shadow:0 10px 26px -10px rgba(167,25,48,.9),inset 0 1px 0 rgba(255,255,255,.25);letter-spacing:.02em}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);transform:translateX(-120%);animation:sh 3.6s ease-in-out infinite}
+.card,.card:hover,.dart{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))}.card:hover{--ty:-4px}
+.sheet{backdrop-filter:blur(18px);border-color:rgba(214,179,106,.3)}
+#mu{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:15;width:38px;height:38px;border-radius:50%;background:rgba(21,21,28,.8);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:16px}
+.gh{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gt{position:relative;overflow:hidden;border-radius:20px;padding:16px 14px;min-height:150px;text-align:left;display:grid;align-content:end;gap:2px;background:linear-gradient(160deg,hsl(var(--h) 65% 26%),var(--bg2) 85%);border:1px solid rgba(214,179,106,.28);transition:transform .25s}
+.gt i{position:absolute;top:10px;right:12px;font-style:normal;font-size:54px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));animation:fl 3.2s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-6px) rotate(6deg)}}
+.gt b{font-size:17px}.gt small{color:var(--gold)}.gt:active{transform:scale(.97)}
+.gb{border-radius:22px;padding:18px;background:radial-gradient(circle at 50% 0,rgba(167,25,48,.3),var(--bg2) 70%);border:1px solid rgba(214,179,106,.28);text-align:center;margin-bottom:12px}
+.slot{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
+.reel{width:30%;aspect-ratio:1;display:grid;place-items:center;font-size:40px;font-weight:700;border-radius:18px;background:linear-gradient(180deg,#0c0c12,#1c1c26 50%,#0c0c12);border:1px solid rgba(214,179,106,.45);box-shadow:inset 0 0 24px rgba(0,0,0,.8)}.reel.sp{filter:blur(1.5px)}
+.wp{font-size:26px;color:var(--gold);margin-bottom:-14px;position:relative;z-index:2;filter:drop-shadow(0 0 8px var(--gold))}
+.wh{position:relative;width:min(290px,76vw);aspect-ratio:1;border-radius:50%;margin:0 auto 14px;border:6px solid var(--gold);box-shadow:0 0 40px rgba(214,179,106,.35),inset 0 0 30px rgba(0,0,0,.5)}
+.wh i{position:absolute;left:50%;top:0;height:50%;width:30px;margin-left:-15px;transform-origin:bottom center;transform:rotate(var(--a));font-style:normal;font-size:20px;padding-top:8px}
+.mg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.mt{aspect-ratio:1;border-radius:12px;background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--line);font-size:24px;display:grid;place-items:center}.mt:active{transform:scale(.92)}.mt.ok{background:linear-gradient(160deg,#1c5a3a,#0e2a1d);border-color:#3FA66B;animation:pop .35s}.mt.bm{background:linear-gradient(160deg,#6a1020,#2a0810);border-color:#ff5a74;animation:pop .35s}@keyframes pop{from{transform:scale(.5)}}
+.cr{position:relative;height:200px;border-radius:18px;margin-bottom:12px;overflow:hidden;background:linear-gradient(0deg,rgba(167,25,48,.28),transparent),#0c0c12;border:1px solid var(--line)}
+.cm{position:absolute;inset:0;display:grid;place-items:center;font:700 52px Georgia,serif;font-variant-numeric:tabular-nums;text-shadow:0 0 30px currentColor}.rk{position:absolute;font-size:34px}
+.gr{min-height:28px;text-align:center;font-weight:700;margin-bottom:6px}.gr.w{color:#5fd08f}.gr.l{color:#ff6b7d}
+#app .shake{animation:shk .5s}@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.bb{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin-bottom:8px}.bb button{height:44px;border-radius:12px;background:var(--bg3);font-weight:700}.bb .search{margin:0;text-align:center}
+@media(min-width:700px){#app,nav{max-width:760px}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+nav{grid-template-columns:repeat(5,1fr)}nav::before{width:20%}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}.art img~b{display:none}
+.sk{aspect-ratio:3/5;border-radius:18px;background:linear-gradient(90deg,var(--bg2),var(--bg3),var(--bg2));background-size:200% 100%;animation:sm 1.4s linear infinite}
+.card .art{border-radius:0}
+</style>
+</head>
+<body>
+<div id="boot">
+  <div class="logo">B</div>
+  <h1 style="font-size:20px">BOD UNLIMITED SHOP</h1>
+  <p class="mut" style="max-width:260px">သင့်အတွက် အကန့်အသတ်မရှိသော Card Marketplace</p>
+  <div class="bar"><i id="bp"></i></div>
+  <p id="bs" class="mut" style="font-size:13px">စနစ်ကို စတင်နေပါသည်...</p>
+</div>
+<main id="app"></main>
+<nav>
+  <button data-a="tab" data-v="home"><i>🏠</i>ပင်မ</button>
+  <button data-a="tab" data-v="shop:all"><i>🛍️</i>Card Shop</button>
+  <button data-a="tab" data-v="event"><i>🎪</i>Event</button>
+  <button data-a="tab" data-v="me"><i>👤</i>ကျွန်ုပ်</button>
+  <button data-a="tab" data-v="help"><i>💬</i>အကူအညီ</button>
+</nav>
+<div id="sh"><div class="sheet" id="shc"></div></div>
+<script>
+const DEV=new URLSearchParams(location.search).get('dev')||'';
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#09090D');tg.setBackgroundColor('#09090D')}catch(e){}}
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+
+/* ===== v3: casino · music · tilt ===== */
+const AU={m:0};
+function mus(){if(AU.c){if(AU.c.state==='suspended')AU.c.resume();return}
+ const c=AU.c=new(window.AudioContext||window.webkitAudioContext)(),g=AU.g=c.createGain();g.gain.value=0;g.connect(c.destination);g.gain.linearRampToValueAtTime(AU.m?0:.22,c.currentTime+3);
+ const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=1100;f.connect(g);
+ const ch=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];let i=0,t=c.currentTime+.1;
+ const nt=(fr,st,d,ty,v)=>{const o=c.createOscillator(),e=c.createGain();o.type=ty;o.frequency.value=fr;e.gain.setValueAtTime(0,st);e.gain.linearRampToValueAtTime(v,st+.06);e.gain.exponentialRampToValueAtTime(.0001,st+d);o.connect(e);e.connect(f);o.start(st);o.stop(st+d+.1)};
+ const bx=()=>{const h=ch[i%4];h.forEach(fr=>{nt(fr/2,t,4,'sine',.25);nt(fr,t,4,'triangle',.1)});for(let k=0;k<8;k++)nt(h[k%3]*2,t+k*.5,.9,'sine',.09);t+=4;i++};
+ bx();bx();setInterval(()=>{while(t<c.currentTime+6)bx()},1500)}
+function sfx(k){if(!AU.c||AU.m||AU.c.state!=='running')return;const c=AU.c,t=c.currentTime,s=({tick:[[880,0,.05]],win:[[523,0,.12],[659,.1,.12],[784,.2,.12],[1047,.3,.3]],lose:[[220,0,.2],[165,.15,.3]],boom:[[90,0,.45]]})[k];s.forEach(([fr,d,l])=>{const o=c.createOscillator(),e=c.createGain();o.type=k==='boom'?'sawtooth':'square';o.frequency.value=fr;e.gain.setValueAtTime(.07,t+d);e.gain.exponentialRampToValueAtTime(.0001,t+d+l);o.connect(e);e.connect(c.destination);o.start(t+d);o.stop(t+d+l+.05)})}
+document.body.insertAdjacentHTML('beforeend','<button id="mu" aria-label="Music">🔊</button>');
+$('#mu').onclick=()=>{AU.m=!AU.m;$('#mu').textContent=AU.m?'🔇':'🔊';if(!AU.c){if(!AU.m)mus()}else AU.g.gain.setTargetAtTime(AU.m?0:.22,AU.c.currentTime,.2)};
+try{mus()}catch(e){}
+['pointerdown','touchstart','keydown'].forEach(n=>addEventListener(n,()=>{if(!AU.m)try{mus()}catch(e){}},true));
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');c.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*14+'deg')});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+
+function cu(){const D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:900;document.querySelectorAll('[data-n]').forEach(el=>{const to=+el.dataset.n,d=+el.dataset.d||0,t0=performance.now(),f=n=>{const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);el.textContent=(to*e).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+/* ===== BOD UNLIMITED SHOP — Mini App (talks to /api, identity = Telegram initData) ===== */
+const R={ULTRA:'#FF5A74',SUPREME:'#F3D58A',CROSSVERSE:'#3CC7C0',DIVINE:'#A56BF0',INCREDIBLE:'#4C8DF6',GOLDENMOON:'#D6B36A',RARE:'#4C8DF6',UNCOMMON:'#3FA66B',COMMON:'#96949D',EA:'#E0A458'};
+const CN={rarity:'Rarity',ultra:'ULTRA',supreme:'SUPREME',crossverse:'CrossVerse',ea:'EA Exclusive'};
+const CATS=[['all','အားလုံး'],['rarity','Rarity'],['ultra','ULTRA'],['supreme','SUPREME'],['crossverse','CrossVerse'],['ea','EA SHOP']];
+const SL={PENDING:'စောင့်ဆိုင်းနေသည်',VERIFYING:'စစ်ဆေးနေသည်',PAID:'ငွေပေးချေမှု အတည်ပြုပြီး',DELIVERED:'ပို့ပြီး',CANCELLED:'ပယ်ဖျက်ပြီး',REFUNDED:'ပြန်အမ်းပြီး',DELIVERING:'ပို့နေသည်'};
+const KL={vlt:'VLT ဖြင့်ဝယ်',grant:'Manual · Owner Grant',inquiry:'Owner ဈေးမေးမှု'};
+const S={tab:'home',cat:'all',q:'',sort:'new',ev:0,items:[],total:0,page:1,pages:1,busy:0,err:'',latest:[],events:[],w:{vlt:0,star:0,chars:0,unique:0,scrap:0},orders:[],cfg:{},detail:null,sheet:null,own:null,rids:{}};
+const hueOf=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+const rid=id=>S.rids[id]||(S.rids[id]=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()).slice(0,36));
+const stockTxt=c=>c.limit?(c.left>0?'ကျန် '+c.left+' / '+c.limit:'ကုန်သွားပါပြီ'):'Unlimited';
+const stkCls=c=>'stk'+(c.limit?' lim':'')+(c.limit&&c.left<1?' out':'');
+const art=c=>`<div class='art' style='--h:${c.hue}'>${c.img?`<img src='${esc(c.img)}' loading='lazy' alt='' onerror='this.remove()'>`:''}<b>${esc((c.name||'?')[0])}</b></div>`;
+const badge=c=>`<span class='badge' style='--c:${R[c.rarity]||'#96949D'}'>${esc(c.rarity)}</span>`;
+const tile=c=>`<article class='card' data-id='${esc(c.id)}'>${art(c)}<div class='cb'><h3>${esc(c.name)}</h3><p>${esc(c.series)}</p><div class='row'>${badge(c)}${c.event?`<span class='ev'>${esc(c.event)}</span>`:''}</div><div class='price ${c.mode==='fixed'?'':'q'}'>${c.mode==='fixed'?fmt(c.price)+' 💠':'Owner ထံ ဈေးမေးရန်'}</div><div class='${stkCls(c)}'>${stockTxt(c)}</div><button class='btn sm'>အသေးစိတ်ကြည့်ရန်</button></div></article>`;
+const wal=()=>`<div class='wal'><div><small>⭐ Star</small><b data-n='${S.w.star}' data-d='0'>0</b></div><div><small>💠 VLT</small><b data-n='${S.w.vlt}' data-d='2'>0</b></div><div><small>🃏 Card</small><b data-n='${S.w.chars}' data-d='0'>0</b></div></div>`;
+const dmUrl=()=>S.cfg.owner_username?'https://t.me/'+S.cfg.owner_username:'';
+const dmBtn=(t,cls)=>dmUrl()?`<button class='btn ${cls||''}' data-a='dm'>${t}</button>`:'';
+
+async function api(p,o={}){
+  try{
+    const r=await fetch('/api'+p,{method:o.m||'GET',headers:{'Content-Type':'application/json','X-Init-Data':tg?tg.initData:'','X-Dev-User':DEV},body:o.b?JSON.stringify(o.b):undefined});
+    let j={};try{j=await r.json()}catch(e){}
+    if(r.status===401)return{ok:false,code:'auth',message:'Telegram ထဲမှ ဖွင့်ပါ။'};
+    if(!r.ok&&j.ok===undefined)return{ok:false,code:'http',message:String(j.detail||'မအောင်မြင်ပါ။')};
+    return j.ok===undefined?{ok:true,...j}:j;
+  }catch(e){return{ok:false,code:'net',message:'ချိတ်ဆက်မှု မအောင်မြင်ပါ။ ထပ်ကြိုးစားပါ။'}}
+}
+function open_(u){if(tg&&tg.openTelegramLink&&/^https:\/\/t\.me\//.test(u))tg.openTelegramLink(u);else window.open(u,'_blank','noopener')}
+
+/* ---------- views ---------- */
+function home(){return `<div class='hd'><div class='logo'>B</div><div class='t'><b>BOD UNLIMITED</b><small>Card Marketplace</small></div><span class='ic'>🔔</span></div>
+<section class='hero'><span class='tag'>ကြိုဆိုပါတယ်</span><h1>BOD UNLIMITED SHOP မှ ကြိုဆိုပါတယ်</h1><p class='mut'>သင်နှစ်သက်သော Card များကို ရှာဖွေဝယ်ယူလိုက်ပါ။</p><button class='btn' data-a='tab' data-v='shop:all'>CARD SHOP သို့ ဝင်မည်</button></section>
+${wal()}<button class='search' data-a='tab' data-v='shop:all'>🔍 Character အမည်ဖြင့် ရှာဖွေပါ...</button>
+<h2 style='margin-top:4px'>အမျိုးအစားများ</h2>
+<div class='cats'>${[['⊞','အားလုံး','shop:all'],['💎','Rarity','shop:rarity'],['🎪','Event','event'],['👑','EA Shop','shop:ea'],['⚡','ULTRA','shop:ultra'],['🏅','SUPREME','shop:supreme'],['🌐','CrossVerse','shop:crossverse'],['✨','အသစ်များ','shop:all']].map(x=>`<button class='cat' data-a='tab' data-v='${x[2]}'><i>${x[0]}</i>${x[1]}</button>`).join('')}</div>
+<div class='sec'><h2>အသစ်တင်ထားသော Card များ</h2><button data-a='tab' data-v='shop:all'>အားလုံးကြည့်ရန်</button></div>
+<div class='grid'>${S.latest.length?S.latest.map(tile).join(''):'<div class="sk"></div><div class="sk"></div>'}</div><p class='foot'>Powered by BODgram</p>`}
+
+function shop(){return `<h2 style='margin-top:0'>Card Shop</h2>
+<input id='q' class='search' placeholder='Character အမည်ဖြင့် ရှာဖွေပါ...' value='${esc(S.q)}'>
+<div class='chips'>${CATS.map(x=>`<button class='chip ${S.cat===x[0]?'on':''}' data-a='cat' data-v='${x[0]}'>${x[1]}</button>`).join('')}</div>
+<div class='sec' style='margin-bottom:6px'>${S.ev?`<button class='chip on' data-a='ev' data-v='0'>${esc((S.events.find(e=>e.no===S.ev)||{}).name||'Event')} ✕</button>`:'<span></span>'}<select id='so' aria-label='စီစဉ်ရန်'><option value='new'>အသစ်ဆုံး</option><option value='lo'>ဈေးအနည်းဆုံး</option><option value='hi'>ဈေးအများဆုံး</option></select></div>
+<div id='note'></div><div id='grid' class='grid'></div>`}
+
+function fillGrid(){
+  const g=$('#grid');if(!g)return;
+  $('#note').innerHTML=['ultra','supreme','crossverse','ea'].includes(S.cat)?'<div class="note">ဤအမျိုးအစားကို Owner ထံ ဈေးမေးမြန်းဝယ်ယူရပါမည်။</div>':'';
+  $('#so').value=S.sort;
+  if(S.busy&&!S.items.length)g.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+  else if(S.err)g.innerHTML=`<div style='grid-column:1/-1;text-align:center;padding:24px 0'><p class='mut'>${esc(S.err)}</p><button class='btn sm' data-a='retry'>ထပ်ကြိုးစားမည်</button></div>`;
+  else if(!S.items.length)g.innerHTML="<p class='mut c' style='grid-column:1/-1;padding:24px 0'>Card မတွေ့ပါ။ အမည် သို့မဟုတ် အမျိုးအစားကို ပြောင်းပြီး ထပ်ရှာပါ။</p>";
+  else g.innerHTML=S.items.map(tile).join('')+(S.page<S.pages?"<button class='btn ghost sm' style='grid-column:1/-1' data-a='more'>ထပ်ကြည့်ရန်</button>":'');
+}
+async function loadShop(reset){
+  if(reset){S.page=1;S.items=[];S.pages=1}
+  S.busy=1;S.err='';fillGrid();let r;
+  if(S.cat==='ea'){r=await api('/ea');if(r.ok){S.items=r.items;S.total=r.items.length;S.pages=1}}
+  else{const p=new URLSearchParams({cat:S.cat,sort:S.sort,page:S.page,per:24,q:S.q});if(S.ev)p.set('event',S.ev);r=await api('/catalog?'+p);if(r.ok){S.items=S.page===1?r.items:S.items.concat(r.items);S.total=r.total;S.pages=r.pages}}
+  S.busy=0;S.err=r.ok?'':r.message;fillGrid();
+}
+
+function event(){return `<h2 style='margin-top:0'>Event Shop</h2>`+(S.events.length?S.events.map(e=>`<button class='evt' data-a='ev' data-v='${e.no}' style='--h:${e.no*43%360}'><b>${esc(e.name)} Event</b><span>Card ${e.count} ခု</span></button>`).join(''):'<p class="mut">Event မရှိသေးပါ။</p>')}
+
+function detail(){const c=S.detail,inq=c.mode!=='fixed',out=c.limit&&c.left<1;
+return `<div class='top'><button class='ic' data-a='back' aria-label='ပြန်သွားရန်'>←</button><b>CARD DETAILS</b><span class='ic' style='visibility:hidden'></span></div>
+<div class='dart'>${art(c)}</div>
+<div class='sec'><h1 style='font-size:24px'>${esc(c.name)}</h1>${badge(c)}</div>
+<p class='mut'>${esc(c.series)} · ${esc(c.num)}${c.event?' · '+esc(c.event):''}</p>${c.note?`<p class='mut sm' style='margin-top:6px'>${esc(c.note)}</p>`:''}
+<div class='tiles'><div class='tile'><small>အမျိုးအစား</small>${CN[c.cat]}</div><div class='tile'><small>Stock</small><span class='${stkCls(c)}' style='font-size:15px'>${stockTxt(c)}</span></div>
+<div class='tile w'><small>${inq?'ရောင်းချမှုအမျိုးအစား':'ဈေးနှုန်း'}</small><b>${inq?'Owner ထံမှ ဈေးနှုန်းမေးမြန်းရန်':fmt(c.price)+' 💠 VLT'}</b></div></div>
+${inq?`<button class='btn' data-a='inq' ${out?'disabled':''}>Owner ထံ ဈေးမေးရန်</button><p class='mut c' style='margin-top:10px;font-size:13px'>Owner က ဈေးနှုန်းသတ်မှတ်ပြီး ငွေပေးချေမှုကို အတည်ပြုမှ Harem ထဲသို့ ထည့်ပေးပါမည်။</p>`
+:`<button class='btn' data-a='buy' ${out?'disabled':''}>ယခု ဝယ်ယူမည်</button><p class='mut c' style='margin-top:10px;font-size:13px'>${out?'ဤ Card ၏ Stock ကုန်သွားပါပြီ။':'ဝယ်ယူမှု အောင်မြင်ပြီးနောက် Harem ထဲသို့ ထည့်ပေးပါမည်။'}</p>`}`}
+
+function orderRow(o){const done=o.status==='DELIVERED',p=o.kind==='vlt'?`<b>${fmt(o.price)} 💠</b>`:o.quoted_price?`<b>${fmt(o.quoted_price)}</b>`:'<b class="gd">GRANT</b>';
+return `<div class='mini'>${art({name:o.name,hue:hueOf(o.char_id),img:'/img/'+o.char_id})}<div style='flex:1'><b>${esc(o.name)}</b><div class='mut sm'>${esc(o.tx||o.id)} · ${new Date(o.created_at*1000).toLocaleDateString('en-GB')}</div><span class='badge' style='--c:${o.kind==='vlt'?'#3CC7C0':'#D6B36A'}'>${KL[o.kind]||o.kind}</span></div><div class='c'>${done||o.kind==='vlt'?p:''}<div class='${done?'stk':'mut'} sm'>${SL[o.status]||o.status}</div></div></div>`}
+
+function me(){const u=S.cfg.user||{},done=S.orders.filter(o=>o.status==='DELIVERED'),gr=done.filter(o=>o.kind!=='vlt').length;
+return `<div class='hd'><div class='logo'>${esc((u.name||'B')[0])}</div><div class='t'><b>${esc(u.name||'BOD Member')}</b><small>ID ${u.id||'—'}</small></div></div>${wal()}
+<div class='tiles'><div class='tile'><small>ဇာတ်ကောင် အရေအတွက်</small><b style='font-size:20px' data-n='${S.w.chars}'>0</b><small>မတူညီသော ${fmt(S.w.unique)} ခု</small></div><div class='tile'><small>Scrap လုပ်ပြီးသော Card</small><b style='font-size:20px' data-n='${S.w.scrap}'>0</b></div>
+<div class='tile'><small>ဝယ်ယူမှု စုစုပေါင်း</small><b style='font-size:20px' data-n='${done.length}'>0</b></div><div class='tile'><small>Owner Grant (Manual)</small><b style='font-size:20px' data-n='${gr}'>0</b></div></div>
+${S.cfg.is_owner?`<button class='btn' data-a='owner'>👑 Owner Panel</button>`:''}
+<h2>ဝယ်ယူမှုမှတ်တမ်း</h2>${S.orders.length?S.orders.map(orderRow).join(''):'<p class="mut">ဝယ်ယူမှု မရှိသေးပါ။ Card Shop မှ စတင်ဝယ်ယူနိုင်ပါသည်။</p>'}
+<button class='btn ghost sm' data-a='tab' data-v='help'>အကူအညီ</button>`}
+
+function help(){return `<h2 style='margin-top:0'>အကူအညီ</h2><div class='tile' style='margin-bottom:10px'><b>ဘယ်လိုဝယ်ရမလဲ?</b><p class='mut' style='margin-top:4px'>ပုံမှန် Card များကို VLT ဖြင့် ချက်ချင်းဝယ်နိုင်ပါသည်။ ULTRA၊ SUPREME၊ CrossVerse နှင့် EA များကို Owner ထံ ဈေးမေးရပါမည်။</p></div>${dmBtn('Owner ထံ DM ပို့ရန်')}`}
+
+function ord(o){const open=['PENDING','VERIFYING','PAID'].includes(o.status),b=(v,t)=>`<button class='chip' data-a='oact' data-oid='${o.id}' data-v='${v}'>${t}</button>`;
+return `<div class='tile' style='margin-bottom:8px'><b>${o.id} · ${esc(o.name)}</b><div class='mut sm'>${esc(o.user_name||'')} (${o.user_id}) · ${SL[o.status]||o.status}${o.price?' · '+fmt(o.price)+' 💠':''}</div>${o.note?`<div class='sm'>📝 ${esc(o.note)}</div>`:''}${open?`<div class='chips' style='margin:8px 0 0'>${o.ea?(o.status==='PAID'?b('done','📦 ပို့ပြီး'):b('paid','💰 ငွေရပြီ')):b('grant','✅ ပို့မည်')}${b('verify','🔎 စစ်ဆေး')}${b('cancel','❌ ပယ်ဖျက်')}</div>`:''}</div>`}
+function owner(){const o=S.own;if(!o)return "<p class='mut c' style='padding:40px 0'>Loading...</p>";const s=o.s;
+return `<div class='top'><button class='ic' data-a='tab' data-v='me'>←</button><b>OWNER PANEL</b><span class='tag'>ADMIN</span></div>
+<div class='tiles'>${[['Listing',s.listed],['ဈေးမေးမှု Pending',s.pending_inquiries],['Limited လက်ကျန်',s.limited_left],['Revenue 💠',s.revenue_vlt]].map(x=>`<div class='tile'><small>${x[0]}</small><b style='font-size:20px'>${fmt(x[1])}</b></div>`).join('')}</div>
+<h2>Order များ</h2>${o.orders.length?o.orders.map(ord).join(''):'<p class="mut">Order မရှိပါ။</p>'}
+<h2>Card ပေးပို့ရန် (Grant)</h2><input id='gu' class='search' inputmode='numeric' placeholder='User ID'><input id='gc' class='search' placeholder='Card ID (ဥပမာ BOD71)'><button class='btn' data-a='ggo'>Grant</button>
+<h2>Listing ပြင်ရန်</h2><input id='lc' class='search' placeholder='Card ID / EA ID'><input id='lp' class='search' inputmode='numeric' placeholder='ဈေး 💠 (မဖြည့်ရင် မပြောင်း)'><input id='ll' class='search' inputmode='numeric' placeholder='Stock limit (0 = Unlimited)'>
+<div class='chips'><button class='chip' data-a='lgo' data-v='on'>ဖွင့်</button><button class='chip' data-a='lgo' data-v='off'>ပိတ်</button><button class='chip' data-a='lgo' data-v='fixed'>VLT ဈေး</button><button class='chip' data-a='lgo' data-v='inquiry'>Owner ဈေးမေး</button><button class='chip on' data-a='lgo' data-v='save'>သိမ်းမည်</button></div>`}
+
+/* ---------- render / sheet ---------- */
+function render(sc){
+  $('#app').innerHTML=S.detail?detail():S.tab==='owner'?owner():({home,shop,event,me,help})[S.tab]();
+  $('#app').classList.remove('in');void $('#app').offsetWidth;$('#app').classList.add('in');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.tab==='owner'?'me':S.tab)));
+  $('nav').style.setProperty('--i',['home','shop','event','me','help'].indexOf(S.tab==='owner'?'me':S.tab));
+  if(!S.detail&&S.tab==='shop')fillGrid();
+  cu();if(sc)scrollTo(0,0);
+}
+function sheet(){const s=S.sheet,sh=$('#sh');if(!s){sh.classList.remove('on');return}const c=s.c;let h='';
+  if(s.t==='confirm')h=`<h2 style='margin-top:0'>ဝယ်ယူမှုကို အတည်ပြုမလား?</h2><div class='mini'>${art(c)}<div><b>${esc(c.name)}</b><div class='mut'>${esc(c.rarity)}</div></div></div><div class='kv'><span class='mut'>ဈေးနှုန်း</span><b>${fmt(c.price)} 💠</b></div><div class='kv'><span class='mut'>Payment Method</span><b>VLT Balance</b></div><div class='kv'><span class='mut'>လက်ကျန် Balance</span><b>${fmt(S.w.vlt)} → ${fmt(S.w.vlt-c.price)} 💠</b></div><button id='pb' class='btn' data-a='pay'>အတည်ပြုဝယ်ယူမည်</button><button class='btn ghost sm' data-a='close'>ပြန်သွားမည်</button>`;
+  else if(s.t==='ok')h=`<div class='c'><div class='bg'>✅</div><h2>ဝယ်ယူမှု အောင်မြင်ပါသည်။</h2><p class='mut'>သင့် Card ကို Harem ထဲသို့ ထည့်သွင်းပြီးပါပြီ။</p><p class='mut sm' style='margin-top:6px'>Transaction ID: ${esc(s.tx)}</p></div><button class='btn' data-a='close'>ပိတ်မည်</button>`;
+  else if(s.t==='inq')h=`<div class='c'><div class='bg'>📨</div><h2>${s.dup?'Request ပို့ပြီးသား ဖြစ်ပါသည်။':'Owner ထံ ပို့ပြီးပါပြီ။'}</h2><p class='mut'>Owner က ဈေးနှုန်းသတ်မှတ်ပြီး ဤ Bot ထဲသို့ ဆက်သွယ်ပါမည်။ (Order ${esc(s.id)})</p></div>${dmBtn('Owner ကို DM ပို့ရန်')}<button class='btn ghost sm' data-a='close'>ပိတ်မည်</button>`;
+  else h=`<div class='c'><div class='bg'>${s.ok?'✅':'⚠️'}</div><h2>${esc(s.m)}</h2></div><button class='btn' data-a='close'>ပိတ်မည်</button>`;
+  $('#shc').innerHTML=h;sh.classList.add('on');
+}
+const X=(ok,m)=>{S.sheet={t:'x',ok,m};sheet()};
+
+/* ---------- loaders ---------- */
+async function loadMe(){const[a,b]=await Promise.all([api('/me'),api('/orders')]);if(a.ok)S.w=a.wallet;if(b.ok)S.orders=b.items;if(S.tab==='me'&&!S.detail)render()}
+async function openCard(id){
+  const c=[...S.items,...S.latest].find(x=>x.id===id);if(c){S.detail=c;render(1)}
+  const f=await api('/card/'+encodeURIComponent(id));if(f.ok){S.detail=f;if(!c||S.detail.id===id)render(!c)}
+}
+async function pay(){
+  const s=S.sheet,c=S.detail;if(!s||s.busy)return;s.busy=1;$('#pb').disabled=true;
+  const r=await api('/buy',{m:'POST',b:{char_id:c.id,request_id:rid(c.id)}});
+  if(r.code!=='net')delete S.rids[c.id];                       /* keep the same request id only after a network error: a retry can never charge twice */
+  if(r.ok){S.w=r.wallet;S.sheet={t:'ok',c,tx:r.order.tx};const f=await api('/card/'+c.id);if(f.ok)S.detail=f;render();loadMe()}
+  else S.sheet={t:'err',ok:0,m:r.message||'ဝယ်ယူမှု မအောင်မြင်ပါ။ ထပ်မံကြိုးစားပါ။'};
+  sheet();
+}
+async function ownerAct(path,m,b){const r=await api(path,{m,b});X(r.ok,r.ok?'အောင်မြင်ပါသည်။':r.message);if(r.ok)openOwner(true)}
+async function openOwner(keep){if(!keep){S.tab='owner';S.own=null;render(1)}const[s,o]=await Promise.all([api('/owner/summary'),api('/owner/orders')]);if(s.ok&&o.ok){S.own={s,orders:o.items};if(S.tab==='owner')render()}}
+
+/* ---------- events ---------- */
+let qt;
+document.addEventListener('input',e=>{if(e.target.id==='q'){clearTimeout(qt);S.q=e.target.value;qt=setTimeout(()=>loadShop(true),320)}});
+document.addEventListener('change',e=>{if(e.target.id==='so'){S.sort=e.target.value;loadShop(true)}});
+document.addEventListener('click',async e=>{
+  if(e.target.id==='sh'){S.sheet=null;return sheet()}
+  const t=e.target.closest('[data-a],.card');if(!t)return;
+  if(!t.dataset.a)return openCard(t.dataset.id);
+  const a=t.dataset.a,v=t.dataset.v;
+  if(a==='tab'){const[tb,ct]=v.split(':');S.tab=tb;S.detail=null;if(ct){S.cat=ct;S.ev=0}render(1);if(tb==='shop')loadShop(true);if(tb==='me'||tb==='home')loadMe()}
+  else if(a==='cat'){S.cat=v;render();loadShop(true)}
+  else if(a==='ev'){S.ev=+v;S.cat='all';S.tab='shop';S.detail=null;render(1);loadShop(true)}
+  else if(a==='more'){S.page++;loadShop(false)}
+  else if(a==='retry')loadShop(S.page===1);
+  else if(a==='back'){S.detail=null;render(1)}
+  else if(a==='buy'){S.sheet={t:'confirm',c:S.detail};sheet()}
+  else if(a==='pay')pay();
+  else if(a==='close'){S.sheet=null;sheet()}
+  else if(a==='dm')open_(dmUrl());
+  else if(a==='inq'){const c=S.detail;t.disabled=true;const r=await api('/inquiry',{m:'POST',b:{char_id:c.id,request_id:rid('i'+c.id)}});t.disabled=false;if(r.ok){delete S.rids['i'+c.id];S.sheet={t:'inq',id:r.order.id,dup:r.code==='exists'};sheet()}else X(0,r.message)}
+  else if(a==='owner')openOwner();
+  else if(a==='oact')ownerAct('/owner/orders/'+t.dataset.oid,'POST',{action:v});
+  else if(a==='ggo'){const u=+$('#gu').value,c=$('#gc').value.trim();if(!u||!c)return X(0,'User ID နှင့် Card ID ဖြည့်ပါ။');ownerAct('/owner/grant','POST',{user_id:u,char_id:c})}
+  else if(a==='lgo'){const id=$('#lc').value.trim();if(!id)return X(0,'Card ID ဖြည့်ပါ။');const p={};if(v==='on')p.enabled=true;if(v==='off')p.enabled=false;if(v==='fixed'||v==='inquiry')p.mode=v;if($('#lp').value!=='')p.price=+$('#lp').value;if($('#ll').value!=='')p.limit=+$('#ll').value;ownerAct('/owner/listing/'+encodeURIComponent(id),'PUT',p)}
+});
+
+/* ---------- boot ---------- */
+const ST=['စနစ်ကို စတင်နေပါသည်...','အချက်အလက်များ ရယူနေပါသည်...','Shop ကို ပြင်ဆင်နေပါသည်...','အဆင်သင့်ဖြစ်ပါပြီ။'];
+let bi=0;const bt=setInterval(()=>{if(bi<ST.length-1){bi++;$('#bs').textContent=ST[bi];$('#bp').style.width=(bi+1)*25+'%'}},650);
+for(let i=0;i<14;i++){const p=document.createElement('span');p.className='p';p.style.left=Math.random()*100+'%';p.style.animationDuration=6+Math.random()*6+'s';p.style.animationDelay=-Math.random()*8+'s';$('#boot').appendChild(p)}
+async function boot(){
+  const[cfg,me_,lat,ev]=await Promise.all([api('/config'),api('/me'),api('/catalog?sort=new&per=4'),api('/events'),new Promise(r=>setTimeout(r,1800))]);
+  clearInterval(bt);
+  if(!cfg.ok){$('#boot').innerHTML=`<div class='logo'>B</div><h2>${esc(cfg.message)}</h2><p class='mut'>${cfg.code==='auth'?'Telegram Bot ထဲမှ “BOD SHOP ဖွင့်မည်” ခလုတ်ကို နှိပ်ပါ။':'ခဏနေမှ ထပ်ကြိုးစားပါ။'}</p><button class='btn' style='max-width:240px' onclick='location.reload()'>ထပ်ကြိုးစားမည်</button>`;return}
+  S.cfg=cfg;if(me_.ok)S.w=me_.wallet;if(lat.ok)S.latest=lat.items;if(ev.ok)S.events=ev.items;
+  $('#bs').textContent=ST[3];$('#bp').style.width='100%';render();
+  $('#boot').classList.add('hide');setTimeout(()=>$('#boot').remove(),600);
+}
+boot();
+
+</script>
+</body>
+</html>
